@@ -106,10 +106,10 @@ mkdir -p docs/visual-guide/gifs/backup
 When replacing GIFs:
 ```bash
 # Copy old version to backup with version number
-cp gifs/pendulum-swing.gif gifs/backup/pendulum-swing-v1.gif
+cp gifs/02_swinging.gif gifs/backup/02_swinging-v1.gif
 
 # Or with date
-cp gifs/pendulum-swing.gif gifs/backup/pendulum-swing-2024-01-15.gif
+cp gifs/02_swinging.gif gifs/backup/02_swinging-2024-01-15.gif
 ```
 
 ### Changelog in Documentation
@@ -118,8 +118,8 @@ Add a changelog section to `ROPE_MECHANICS.md`:
 ## Changelog
 
 ### 2024-01-15
-- Updated pendulum-swing.gif: Changed gravity from 0.5 to 0.3
-- Updated rope-adjustment.gif: New max length 800px (was 500px)
+- Updated 02_swinging.gif: Changed gravity from 0.5 to 0.3
+- Updated 03_climbing.gif: New max length 800px (was 500px)
 
 ### 2024-01-10
 - Initial visual guide created

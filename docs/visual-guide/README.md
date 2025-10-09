@@ -26,15 +26,15 @@ This directory contains visual documentation for the Stickman grappling hook mec
 
 ## GIF Inventory
 
-Current GIFs (to be recorded):
-- [ ] `basic-hook-throw.gif` - Hook throwing demonstration
-- [ ] `pendulum-swing.gif` - Swinging physics
-- [ ] `hook-release.gif` - Releasing the hook
-- [ ] `failed-hook.gif` - Failed hook attempts  
-- [ ] `platform-interaction.gif` - Platform collision
-- [ ] `rope-adjustment.gif` - Rope length adjustment
-- [ ] `normal-movement.gif` - WASD movement
-- [ ] `grappled-movement.gif` - Movement while grappled
+Current GIFs:
+- [x] `01_hook_throwing.gif` - Hook throwing demonstration
+- [x] `02_swinging.gif` - Swinging physics
+- [x] `04_release_jump.gif` - Releasing the hook
+- [ ] `failed-hook.gif` - Failed hook attempts (to be recorded)
+- [x] `05_multi_platform.gif` - Platform collision
+- [x] `03_climbing.gif` - Rope length adjustment
+- [x] `00_controls.gif` - WASD movement
+- [x] `02_swinging.gif` - Movement while grappled
 
 ## Maintenance
 

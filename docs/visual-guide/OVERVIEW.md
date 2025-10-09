@@ -150,7 +150,7 @@ Methods reference which GIF demonstrates them:
 def throw_hook(self, start_pos, target_pos):
     """Simple straight line hook throwing
     
-    Visual Documentation: basic-hook-throw.gif
+    Visual Documentation: 01_hook_throwing.gif
     Update GIF if throw speed, trajectory, or visual feedback changes.
     """
 ```

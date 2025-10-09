@@ -103,14 +103,14 @@ Each section includes:
 
 The following 8 GIFs are documented and ready to be recorded:
 
-1. ✅ `basic-hook-throw.gif` - Hook throwing mechanics
-2. ✅ `pendulum-swing.gif` - Swinging physics
-3. ✅ `hook-release.gif` - Release and jump
-4. ✅ `failed-hook.gif` - Failed attempts
-5. ✅ `platform-interaction.gif` - Platform collision
-6. ✅ `rope-adjustment.gif` - Rope length (W/S)
-7. ✅ `normal-movement.gif` - WASD movement
-8. ✅ `grappled-movement.gif` - Grappled movement
+1. ✅ `01_hook_throwing.gif` - Hook throwing mechanics
+2. ✅ `02_swinging.gif` - Swinging physics
+3. ✅ `04_release_jump.gif` - Release and jump
+4. ✅ `failed-hook.gif` - Failed attempts (to be recorded)
+5. ✅ `05_multi_platform.gif` - Platform collision
+6. ✅ `03_climbing.gif` - Rope length (W/S)
+7. ✅ `00_controls.gif` - WASD movement
+8. ✅ `02_swinging.gif` - Grappled movement
 
 Each has:
 - Section in ROPE_MECHANICS.md
@@ -140,7 +140,7 @@ Each has:
 def throw_hook(self, start_pos, target_pos):
     """Simple straight line hook throwing
     
-    Visual Documentation: basic-hook-throw.gif
+    Visual Documentation: 01_hook_throwing.gif
     Update GIF if throw speed, trajectory, or visual feedback changes.
     """
 ```
