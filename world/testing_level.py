@@ -20,4 +20,4 @@ class deathBox(pygame.sprite.Sprite):
 
 
 def drawBackground():
-    backgroundImage = 
+    pass  # TODO: Implement background drawing
