@@ -51,3 +51,16 @@ The game features a streamlined grappling hook system with:
 4. Use **W/S** to shorten/lengthen the rope
 5. Press **Space** to release and jump off the rope
 6. Navigate platforms and explore the level!
+
+## Development
+
+### Contributing with GitHub Copilot
+
+This project uses GitHub Copilot coding agent for consistent development practices. All Copilot agent contributions follow the standards defined in [`.github/copilot-instructions.md`](.github/copilot-instructions.md), which ensures:
+
+- **Consistent code quality**: Simple, debuggable implementations integrated with existing systems
+- **Aligned documentation**: Docs stay current with code changes, with automatic cleanup of outdated references
+- **Incremental development**: Test each phase before adding complexity
+- **Performance standards**: Maintain 60fps gameplay with optimized implementations
+
+For developers using Copilot, these instructions automatically guide the agent to follow project conventions, maintain documentation alignment, and implement features that integrate cleanly with the existing Player class and physics system.
