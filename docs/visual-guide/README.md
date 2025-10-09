@@ -2,8 +2,11 @@
 
 This directory contains visual documentation for the Stickman grappling hook mechanics.
 
+**📖 [Read the Complete Overview](OVERVIEW.md)** for a comprehensive guide to this documentation system.
+
 ## Contents
 
+- **[OVERVIEW.md](OVERVIEW.md)** - Complete system overview and getting started guide
 - **[ROPE_MECHANICS.md](ROPE_MECHANICS.md)** - Comprehensive visual guide with GIF demonstrations
 - **[recording-instructions.md](recording-instructions.md)** - Detailed guide for recording and creating GIFs
 - **[WORKFLOW.md](WORKFLOW.md)** - Quick reference for updating GIFs
