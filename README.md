@@ -16,7 +16,10 @@ The game features a streamlined grappling hook system with:
 - Release and jump mechanics (Space key)
 - Clean visual feedback with a simple line rope
 
-**[📖 View Visual Guide with Animated GIFs](docs/GRAPPLING_MECHANICS.md)**
+### 🎮 See It In Action
+
+- **[📖 Visual Guide with Animated GIFs](docs/visual-guide/ROPE_MECHANICS.md)** - See each mechanic demonstrated with gameplay GIFs
+- **[📋 Technical Documentation](docs/GRAPPLING_MECHANICS.md)** - Detailed technical implementation guide
 
 ## Controls
 
