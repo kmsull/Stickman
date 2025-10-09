@@ -26,7 +26,7 @@ This document provides technical details about the simplified grappling hook mec
 
 ## Hook Throwing
 
-![Hook Throwing](gifs/new_01_hook_throwing.png)
+![Hook Throwing](visual-guide/gifs/new_01_hook_throwing.png)
 
 The grappling hook is thrown from the player position toward the mouse cursor location:
 - Click to throw the hook
@@ -38,7 +38,7 @@ The grappling hook is thrown from the player position toward the mouse cursor lo
 
 ## Swinging Mechanics
 
-![Hook Attached](gifs/new_02_hook_attached.png)
+![Hook Attached](visual-guide/gifs/new_02_hook_attached.png)
 
 Once attached, the player swings like a pendulum around the hook point:
 - Press **A** to swing left
@@ -49,7 +49,7 @@ Once attached, the player swings like a pendulum around the hook point:
   - Velocity projection to maintain circular motion
 - Player is constrained to a circle around the hook point
 
-![Pendulum Swinging](gifs/new_03_swinging.png)
+![Pendulum Swinging](visual-guide/gifs/new_03_swinging.png)
 
 The diagram above shows the natural pendulum motion as the player swings from left to right around the hook point.
 
@@ -57,7 +57,7 @@ The diagram above shows the natural pendulum motion as the player swings from le
 
 ## Rope Length Adjustment
 
-![Rope Length Adjustment](gifs/new_04_rope_adjustment.png)
+![Rope Length Adjustment](visual-guide/gifs/new_04_rope_adjustment.png)
 
 Players can adjust the rope length dynamically:
 - Press **W** to shorten rope (pull up toward hook)
