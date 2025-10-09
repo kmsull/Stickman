@@ -125,10 +125,9 @@ class Player(pygame.sprite.Sprite):
         
         # Different physics when grappled
         if not self.is_grappled:
-            self.acc = pygame.Vector2(0,0.5)
+            self.acc = pygame.Vector2(0, 0.5)  # Normal gravity
         else:
-            # Reduced gravity when on rope, handled by grappling hook
-            self.acc = pygame.Vector2(0, 0.3)
+            self.acc = pygame.Vector2(0, 0.3)  # Reduced gravity when on rope
         
         if self.direction == 1:
                 self.image = self.standingSprite[0]
@@ -156,11 +155,11 @@ class Player(pygame.sprite.Sprite):
             self.direction = 1
             self.acc.x = (ACC)*2
         if pressed_keys[pygame.K_s]:
-            if not self.is_grappled:
+            if not self.is_grappled:  # Only duck when not grappled (S used for rope lengthening)
                 self.duck()
                 self.acc.x = 0
         if pressed_keys[pygame.K_SPACE]:
-            if self.is_jumping == False and not self.is_grappled:
+            if self.is_jumping == False and not self.is_grappled:  # Can't jump while grappled
                 self.is_jumping = True
                 self.jump()
             if self.direction == 1:
