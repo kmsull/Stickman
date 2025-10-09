@@ -1,6 +1,11 @@
 import pygame
 import math
 
+# TODO: When modifying grappling hook mechanics, update visual documentation:
+# - docs/visual-guide/ROPE_MECHANICS.md
+# - Record new GIFs following docs/visual-guide/recording-instructions.md
+# - Update affected GIF files in docs/visual-guide/gifs/
+
 class GrapplingHook:
     def __init__(self):
         self.is_active = False
@@ -12,7 +17,11 @@ class GrapplingHook:
         self.start_pos = pygame.Vector2(0, 0)
         
     def throw_hook(self, start_pos, target_pos):
-        """Simple straight line hook throwing"""
+        """Simple straight line hook throwing
+        
+        Visual Documentation: basic-hook-throw.gif
+        Update GIF if throw speed, trajectory, or visual feedback changes.
+        """
         if self.is_active or self.is_throwing:
             # If already attached or throwing, release the hook
             self.release_hook()
@@ -51,7 +60,11 @@ class GrapplingHook:
         return False
     
     def update_player_swing(self, player):
-        """Simple pendulum physics for player"""
+        """Simple pendulum physics for player
+        
+        Visual Documentation: pendulum-swing.gif
+        Update GIF if swinging physics, gravity, or constraints change.
+        """
         if not self.is_active or self.hook_pos is None:
             return
         
@@ -73,6 +86,9 @@ class GrapplingHook:
     def adjust_rope_length(self, direction, adjust_speed=2):
         """Optional rope length adjustment (W/S keys)
         direction: -1 for up (shorten), 1 for down (lengthen)
+        
+        Visual Documentation: rope-adjustment.gif
+        Update GIF if min/max length, adjustment speed, or behavior changes.
         """
         if self.is_active:
             min_length = 50
@@ -81,7 +97,11 @@ class GrapplingHook:
             self.rope_length = max(min_length, min(max_length, self.rope_length))
     
     def release_hook(self):
-        """Clean release back to normal movement"""
+        """Clean release back to normal movement
+        
+        Visual Documentation: hook-release.gif
+        Update GIF if release behavior or jump boost changes.
+        """
         self.is_active = False
         self.is_throwing = False
         self.hook_pos = None
