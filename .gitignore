@@ -18,3 +18,4 @@ ENV/
 # OS files
 .DS_Store
 Thumbs.db
+create_gifs.py
