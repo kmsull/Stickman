@@ -3,17 +3,18 @@ An adventure game based around a stickman, a grapple, and the need to explore!
 
 ## Features
 
-- **Physics-Based Grappling Hook**: Swing, climb, and navigate using a realistic rope physics system
+- **Simple Grappling Hook**: Throw, swing, and navigate using pendulum-based physics
 - **Platforming Gameplay**: Jump and grapple across challenging levels
 - **Smooth Controls**: Responsive WASD movement with grappling mechanics
 
 ## Grappling Hook Mechanics
 
-The game features a complete physics-based grappling hook system with:
-- Hook throwing toward mouse cursor
-- Realistic rope swinging with pendulum physics
-- Rope climbing (W/S keys)
+The game features a streamlined grappling hook system with:
+- Hook throwing toward mouse cursor in a straight line
+- Simple pendulum swinging physics
+- Rope length adjustment (W/S keys)
 - Release and jump mechanics (Space key)
+- Clean visual feedback with a simple line rope
 
 **[📖 View Visual Guide with Animated GIFs](docs/GRAPPLING_MECHANICS.md)**
 
@@ -23,7 +24,7 @@ The game features a complete physics-based grappling hook system with:
 |-----|--------|
 | **A/D** | Move left/right |
 | **Space** | Jump (or release from rope when grappled) |
-| **W/S** | Climb up/down rope (when grappled) |
+| **W/S** | Adjust rope length (when grappled) |
 | **Left Click** | Throw/retract grappling hook |
 | **Shift+A/D** | Sprint |
 
@@ -43,6 +44,7 @@ The game features a complete physics-based grappling hook system with:
 
 1. Use **WASD** to move around
 2. **Click** to throw your grappling hook toward the cursor
-3. Once attached, use **A/D** to swing and **W/S** to climb
-4. Press **Space** to release and jump off the rope
-5. Navigate platforms and explore the level!
+3. Once attached, the hook constrains you in a pendulum motion - use **A/D** to swing
+4. Use **W/S** to shorten/lengthen the rope
+5. Press **Space** to release and jump off the rope
+6. Navigate platforms and explore the level!
