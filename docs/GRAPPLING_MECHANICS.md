@@ -26,6 +26,8 @@ This document provides technical details about the simplified grappling hook mec
 
 ## Hook Throwing
 
+![Hook Throwing](gifs/new_01_hook_throwing.png)
+
 The grappling hook is thrown from the player position toward the mouse cursor location:
 - Click to throw the hook
 - Hook flies in a **straight line** at 20 pixels per frame
@@ -36,6 +38,8 @@ The grappling hook is thrown from the player position toward the mouse cursor lo
 
 ## Swinging Mechanics
 
+![Hook Attached](gifs/new_02_hook_attached.png)
+
 Once attached, the player swings like a pendulum around the hook point:
 - Press **A** to swing left
 - Press **D** to swing right
@@ -45,9 +49,15 @@ Once attached, the player swings like a pendulum around the hook point:
   - Velocity projection to maintain circular motion
 - Player is constrained to a circle around the hook point
 
+![Pendulum Swinging](gifs/new_03_swinging.png)
+
+The diagram above shows the natural pendulum motion as the player swings from left to right around the hook point.
+
 ---
 
 ## Rope Length Adjustment
+
+![Rope Length Adjustment](gifs/new_04_rope_adjustment.png)
 
 Players can adjust the rope length dynamically:
 - Press **W** to shorten rope (pull up toward hook)
