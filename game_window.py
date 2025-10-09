@@ -3,6 +3,7 @@ from player.stickman_player import Player
 from world.testing_level import platform, deathBox  
 from player.arm import draw_arm
 # from grapple.grappling_hook import GrapplingHook  # REMOVED: Old grappling implementation
+from grapple.simple_hook import SimpleGrapplingHook  # NEW: Simple grappling implementation
 from textDisplay.lives import draw_lives_text
 import os
 import math
@@ -42,6 +43,7 @@ playerSprites = pygame.sprite.Group()
 playerSprites.add(P1)
 
 # grappling_hook = GrapplingHook()  # REMOVED: Old grappling implementation
+grappling_hook = SimpleGrapplingHook()  # NEW: Simple grappling hook
 
 deathboxSprite = pygame.sprite.Group()
 deathboxSprite.add(theDeathBox)
@@ -63,6 +65,11 @@ while running:
     # if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:  # REMOVED: Old grappling hook throwing
     #     mouse_pos = pygame.Vector2(pygame.mouse.get_pos())
     #     grappling_hook.throw_hook(P1.pos, mouse_pos)
+    
+    # NEW: Simple grappling hook throwing
+    if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+        mouse_pos = pygame.Vector2(pygame.mouse.get_pos())
+        grappling_hook.throw(P1.pos, mouse_pos)
             
   screen.fill("white")
 
@@ -90,14 +97,42 @@ while running:
   #     P1.vel.y = -10  # Jump off rope
   #     grappling_hook.release_hook()
 
+  # NEW: Update grappling hook (handles throwing projectile)
+  if grappling_hook.update(P1, platforms):
+    # Hook just attached
+    P1.is_grappled = True
+
+  # NEW: Handle rope length adjustment and release
+  pressed_keys = pygame.key.get_pressed()
+  if P1.is_grappled and grappling_hook.active:
+    if pressed_keys[pygame.K_w]:
+      # Shorten rope
+      grappling_hook.adjust_rope_length(-1, speed=3)
+    elif pressed_keys[pygame.K_s]:
+      # Lengthen rope
+      grappling_hook.adjust_rope_length(1, speed=3)
+    
+    # Release hook with space
+    if pressed_keys[pygame.K_SPACE]:
+      P1.is_grappled = False
+      P1.vel.y = -10  # Jump off rope
+      grappling_hook.release()
+
   P1.move(ACC, FRIC, width, screen)
 
   # # REMOVED: Old swinging physics
   # if P1.is_grappled and grappling_hook.is_active:
   #   grappling_hook.update_player_swing(P1)
 
+  # NEW: Apply swing constraint after player movement
+  if P1.is_grappled and grappling_hook.active:
+    grappling_hook.constrain_player(P1)
+
   # # REMOVED: Old grappling hook drawing
   # grappling_hook.draw(screen, P1.pos)
+
+  # NEW: Draw grappling hook
+  grappling_hook.draw(screen, P1.pos)
 
   is_jumping = P1.handle_collision(platforms, deathboxSprite)
 
