@@ -77,7 +77,7 @@ Format: MP4 or MOV (convert to GIF later)
 3. Show hook traveling and attaching
 4. Duration: ~3-5 seconds
 
-**File Name:** `basic-hook-throw.gif`
+**File Name:** `01_hook_throwing.gif`
 
 ---
 
@@ -94,7 +94,7 @@ Format: MP4 or MOV (convert to GIF later)
 3. Show at least 2 complete swing cycles
 4. Duration: ~5-8 seconds
 
-**File Name:** `pendulum-swing.gif`
+**File Name:** `02_swinging.gif`
 
 ---
 
@@ -111,7 +111,7 @@ Format: MP4 or MOV (convert to GIF later)
 3. Show the jump boost and landing
 4. Duration: ~3-5 seconds
 
-**File Name:** `hook-release.gif`
+**File Name:** `04_release_jump.gif`
 
 ---
 
@@ -143,7 +143,7 @@ Format: MP4 or MOV (convert to GIF later)
 3. Demonstrate various attachment points
 4. Duration: ~5-8 seconds
 
-**File Name:** `platform-interaction.gif`
+**File Name:** `05_multi_platform.gif`
 
 ---
 
@@ -161,7 +161,7 @@ Format: MP4 or MOV (convert to GIF later)
 4. Show several adjustments
 5. Duration: ~5-8 seconds
 
-**File Name:** `rope-adjustment.gif`
+**File Name:** `03_climbing.gif`
 
 ---
 
@@ -177,7 +177,7 @@ Format: MP4 or MOV (convert to GIF later)
 3. Show sprint
 4. Duration: ~5-6 seconds
 
-**File Name:** `normal-movement.gif`
+**File Name:** `00_controls.gif`
 
 ---
 
@@ -193,7 +193,7 @@ Format: MP4 or MOV (convert to GIF later)
 3. Demonstrate W/S adjustment while swinging
 4. Duration: ~6-8 seconds
 
-**File Name:** `grappled-movement.gif`
+**File Name:** `02_swinging.gif` (or create `grappled-movement.gif`)
 
 ---
 
@@ -294,7 +294,7 @@ ffmpeg -i input.gif -vf "split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]p
 **Step 2: Record New Footage**
 - Run the updated game
 - Follow the recording instructions for affected mechanics
-- Save with temporary filenames (e.g., `new-pendulum-swing.mp4`)
+- Save with temporary filenames (e.g., `new-02_swinging.mp4`)
 
 **Step 3: Convert to GIF**
 - Use ffmpeg or preferred tool
@@ -304,10 +304,10 @@ ffmpeg -i input.gif -vf "split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]p
 **Step 4: Replace Old GIFs**
 ```bash
 # Backup old version (optional)
-mv gifs/pendulum-swing.gif gifs/backup/pendulum-swing-v1.gif
+mv gifs/02_swinging.gif gifs/backup/02_swinging-v1.gif
 
 # Move new GIF
-mv new-pendulum-swing.gif gifs/pendulum-swing.gif
+mv new-02_swinging.gif gifs/02_swinging.gif
 ```
 
 **Step 5: Update Documentation**
@@ -333,14 +333,14 @@ git commit -m "Update [mechanic name] GIF for [change description]"
 
 ### Standard Names
 ```
-basic-hook-throw.gif       # Hook throwing mechanic
-pendulum-swing.gif         # Swinging physics
-hook-release.gif           # Releasing the hook
-failed-hook.gif            # Failed hook attempts
-platform-interaction.gif   # Platform collision
-rope-adjustment.gif        # Length adjustment (W/S keys)
-normal-movement.gif        # WASD movement not grappled
-grappled-movement.gif      # Movement while grappled
+01_hook_throwing.gif       # Hook throwing mechanic
+02_swinging.gif            # Swinging physics
+04_release_jump.gif        # Releasing the hook
+failed-hook.gif            # Failed hook attempts (to be recorded)
+05_multi_platform.gif      # Platform collision
+03_climbing.gif            # Length adjustment (W/S keys)
+00_controls.gif            # WASD movement not grappled
+02_swinging.gif            # Movement while grappled
 ```
 
 ### Version Naming (for archives)
@@ -349,8 +349,8 @@ grappled-movement.gif      # Movement while grappled
 [mechanic-name]-[date].gif
 
 Examples:
-pendulum-swing-v1.gif
-pendulum-swing-2024-01-15.gif
+02_swinging-v1.gif
+02_swinging-2024-01-15.gif
 ```
 
 ### Temporary/Draft Files

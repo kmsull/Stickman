@@ -6,14 +6,14 @@ This directory will contain gameplay GIF files demonstrating rope mechanics.
 
 The following GIFs need to be recorded following the instructions in [../recording-instructions.md](../recording-instructions.md):
 
-- [ ] `basic-hook-throw.gif` - Hook throwing demonstration
-- [ ] `pendulum-swing.gif` - Swinging physics demonstration
-- [ ] `hook-release.gif` - Hook release demonstration
+- [x] `01_hook_throwing.gif` - Hook throwing demonstration
+- [x] `02_swinging.gif` - Swinging physics demonstration
+- [x] `04_release_jump.gif` - Hook release demonstration
 - [ ] `failed-hook.gif` - Failed hook attempts
-- [ ] `platform-interaction.gif` - Platform interaction
-- [ ] `rope-adjustment.gif` - Rope length adjustment
-- [ ] `normal-movement.gif` - Normal WASD movement
-- [ ] `grappled-movement.gif` - Movement while grappled
+- [x] `05_multi_platform.gif` - Platform interaction
+- [x] `03_climbing.gif` - Rope length adjustment
+- [x] `00_controls.gif` - Normal WASD movement
+- [ ] `grappled-movement.gif` - Movement while grappled (currently using `02_swinging.gif`)
 
 ## Recording Instructions
 
