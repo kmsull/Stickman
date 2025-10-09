@@ -12,8 +12,7 @@ class Player(pygame.sprite.Sprite):
         self.vel = pygame.Vector2(0,0)
         self.acc = pygame.Vector2(0,0)
         self.is_jumping = False
-        # self.is_grappled = False  # REMOVED: Will be re-added with new grappling implementation
-        self.is_grappled = False  # NEW: Re-added for simple grappling hook
+        self.is_grappled = False
         
         self.lives = 5
 
@@ -124,14 +123,7 @@ class Player(pygame.sprite.Sprite):
     def move(self, ACC, FRIC, WIDTH, screen):
         self.update_draw_Crosshair(screen)
         
-        # # REMOVED: Different physics when grappled - will be re-added with new implementation
-        # if not self.is_grappled:
-        #     self.acc = pygame.Vector2(0,0.5)
-        # else:
-        #     # Reduced gravity when on rope, handled by grappling hook
-        #     self.acc = pygame.Vector2(0, 0.3)
-        
-        # NEW: Different physics when grappled
+        # Different physics when grappled
         if not self.is_grappled:
             self.acc = pygame.Vector2(0, 0.5)  # Normal gravity
         else:
@@ -163,13 +155,11 @@ class Player(pygame.sprite.Sprite):
             self.direction = 1
             self.acc.x = (ACC)*2
         if pressed_keys[pygame.K_s]:
-            # if not self.is_grappled:  # REMOVED: Will be re-added with new implementation
-            if not self.is_grappled:  # NEW: Only duck when not grappled (S used for rope lengthening)
+            if not self.is_grappled:  # Only duck when not grappled (S used for rope lengthening)
                 self.duck()
                 self.acc.x = 0
         if pressed_keys[pygame.K_SPACE]:
-            # if self.is_jumping == False and not self.is_grappled:  # REMOVED: Will be re-added
-            if self.is_jumping == False and not self.is_grappled:  # NEW: Can't jump while grappled
+            if self.is_jumping == False and not self.is_grappled:  # Can't jump while grappled
                 self.is_jumping = True
                 self.jump()
             if self.direction == 1:
