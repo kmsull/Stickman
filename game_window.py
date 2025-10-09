@@ -2,7 +2,7 @@ import pygame
 from player.stickman_player import Player
 from world.testing_level import platform, deathBox  
 from player.arm import draw_arm
-from grapple.ropeSegmentTest import Rope, Segment
+from grapple.grappling_hook import GrapplingHook
 from textDisplay.lives import draw_lives_text
 import os
 import math
@@ -41,8 +41,7 @@ platforms.add(PT3)
 playerSprites = pygame.sprite.Group()
 playerSprites.add(P1)
 
-spawnedRopes = []
-rope_segments = []
+grappling_hook = GrapplingHook()
 
 deathboxSprite = pygame.sprite.Group()
 deathboxSprite.add(theDeathBox)
@@ -62,20 +61,54 @@ while running:
       running = False
 
     if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-        rope = Rope(P1.pos)
-        spawnedRopes.append(rope)
+        mouse_pos = pygame.Vector2(pygame.mouse.get_pos())
+        grappling_hook.throw_hook(P1.pos, mouse_pos)
             
-  screen.fill("white")  
+  screen.fill("white")
 
   draw_lives_text(screen, width, height, P1.lives)
 
-  P1.move(ACC, FRIC, width, screen)    
+  # Handle grappling hook throwing
+  if grappling_hook.is_throwing:
+    if grappling_hook.update_hook_throwing(platforms):
+      # Hook attached, create rope
+      grappling_hook.create_rope(P1.pos)
+      P1.is_grappled = True
 
-  
-  for rope in spawnedRopes:
-    rope.update(screen, GRAVITY, speed_factor, platforms, P1.pos)
-    for segment in rope.segments:
-      segment.draw(screen)
+  # Handle keyboard input for climbing when grappled
+  pressed_keys = pygame.key.get_pressed()
+  if P1.is_grappled and grappling_hook.is_attached:
+    if pressed_keys[pygame.K_w]:
+      # Climb up
+      climb_vel = grappling_hook.climb_rope(-1, climb_speed=2)
+      P1.vel += climb_vel
+    elif pressed_keys[pygame.K_s]:
+      # Climb down
+      climb_vel = grappling_hook.climb_rope(1, climb_speed=2)
+      P1.vel += climb_vel
+    
+    # Release hook with space
+    if pressed_keys[pygame.K_SPACE]:
+      P1.is_grappled = False
+      P1.vel.y = -10  # Jump off rope
+      grappling_hook.release_hook()
+
+  P1.move(ACC, FRIC, width, screen)
+
+  # Apply rope physics if grappled
+  if P1.is_grappled and grappling_hook.is_attached:
+    grappling_hook.update_rope_physics(GRAVITY, speed_factor, platforms, P1.pos)
+    
+    # Apply rope constraint to player
+    constraint = grappling_hook.get_rope_constraint_on_player(P1.pos)
+    P1.pos += constraint
+    
+    # Apply swinging force
+    swing_force = grappling_hook.get_swing_force(P1.pos, P1.vel)
+    P1.vel -= swing_force * 0.1
+
+  # Draw grappling hook
+  grappling_hook.draw(screen)
 
   is_jumping = P1.handle_collision(platforms, deathboxSprite)
 
