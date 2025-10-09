@@ -65,14 +65,14 @@ Quick quality check before committing:
 
 | Mechanic | File Name | Duration | Key Actions |
 |----------|-----------|----------|-------------|
-| Hook throwing | `basic-hook-throw.gif` | 3-5s | Click → Hook flies → Attaches |
-| Swinging | `pendulum-swing.gif` | 5-8s | A/D to swing back and forth |
-| Release | `hook-release.gif` | 3-5s | Swinging → Space → Jump off |
-| Failed hook | `failed-hook.gif` | 3-4s | Click into empty space |
-| Platform hit | `platform-interaction.gif` | 5-8s | Hit different platforms |
-| Rope adjust | `rope-adjustment.gif` | 5-8s | W to shorten, S to lengthen |
-| Normal move | `normal-movement.gif` | 5-6s | WASD, jump, sprint |
-| Grapple move | `grappled-movement.gif` | 6-8s | A/D while grappled, W/S |
+| Hook throwing | `01_hook_throwing.gif` | 3-5s | Click → Hook flies → Attaches |
+| Swinging | `02_swinging.gif` | 5-8s | A/D to swing back and forth |
+| Release | `04_release_jump.gif` | 3-5s | Swinging → Space → Jump off |
+| Failed hook | `failed-hook.gif` *(to be recorded)* | 3-4s | Click into empty space |
+| Platform hit | `05_multi_platform.gif` | 5-8s | Hit different platforms |
+| Rope adjust | `03_climbing.gif` | 5-8s | W to shorten, S to lengthen |
+| Normal move | `00_controls.gif` | 5-6s | WASD, jump, sprint |
+| Grapple move | `02_swinging.gif` | 6-8s | A/D while grappled, W/S |
 
 ---
 
@@ -162,14 +162,12 @@ docs/visual-guide/
 ├── MAINTENANCE_CHECKLIST.md   # Full checklist
 ├── README.md                   # Visual guide overview
 └── gifs/
-    ├── basic-hook-throw.gif
-    ├── pendulum-swing.gif
-    ├── hook-release.gif
-    ├── failed-hook.gif
-    ├── platform-interaction.gif
-    ├── rope-adjustment.gif
-    ├── normal-movement.gif
-    └── grappled-movement.gif
+    ├── 00_controls.gif
+    ├── 01_hook_throwing.gif
+    ├── 02_swinging.gif
+    ├── 03_climbing.gif
+    ├── 04_release_jump.gif
+    └── 05_multi_platform.gif
 ```
 
 ---

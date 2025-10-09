@@ -15,14 +15,14 @@ Use this checklist when updating rope mechanics to ensure visual documentation s
 
 ### 2. Determine Impact
 Which GIFs need updating?
-- [ ] `basic-hook-throw.gif` - Hook throwing mechanics changed?
-- [ ] `pendulum-swing.gif` - Swinging physics changed?
-- [ ] `hook-release.gif` - Release behavior changed?
-- [ ] `failed-hook.gif` - Failure behavior changed?
-- [ ] `platform-interaction.gif` - Platform collision changed?
-- [ ] `rope-adjustment.gif` - Rope length adjustment changed?
-- [ ] `normal-movement.gif` - Normal movement changed?
-- [ ] `grappled-movement.gif` - Grappled movement changed?
+- [ ] `01_hook_throwing.gif` - Hook throwing mechanics changed?
+- [ ] `02_swinging.gif` - Swinging physics changed?
+- [ ] `04_release_jump.gif` - Release behavior changed?
+- [ ] `failed-hook.gif` *(to be recorded)* - Failure behavior changed?
+- [ ] `05_multi_platform.gif` - Platform collision changed?
+- [ ] `03_climbing.gif` - Rope length adjustment changed?
+- [ ] `00_controls.gif` - Normal movement changed?
+- [ ] `02_swinging.gif` - Grappled movement changed?
 
 ### 3. Record New Footage
 For each affected GIF:

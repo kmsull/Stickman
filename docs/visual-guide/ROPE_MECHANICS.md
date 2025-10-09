@@ -23,7 +23,7 @@ A comprehensive visual documentation of the grappling hook and rope mechanics in
 ### What's Happening
 The grappling hook is thrown from the player position toward the mouse cursor location in a straight line.
 
-![Basic Hook Throw](gifs/basic-hook-throw.gif)
+![Basic Hook Throw](gifs/01_hook_throwing.gif)
 
 ### Technical Details
 - **Hook Speed**: 20 pixels per frame
@@ -49,7 +49,7 @@ def throw_hook(self, start_pos, target_pos):
 ### What's Happening
 Once the hook attaches to a platform, the player becomes constrained to swing in a circular arc around the hook point, creating natural pendulum physics.
 
-![Pendulum Swing](gifs/pendulum-swing.gif)
+![Pendulum Swing](gifs/02_swinging.gif)
 
 ### Technical Details
 - **Physics Model**: Simple pendulum with fixed rope length
@@ -76,7 +76,7 @@ The player is constrained to move in a circle around the hook point:
 ### What's Happening
 Releasing the hook returns the player to normal movement mode with a small upward velocity boost.
 
-![Hook Release](gifs/hook-release.gif)
+![Hook Release](gifs/04_release_jump.gif)
 
 ### Technical Details
 - **Release Velocity**: -10 pixels/frame upward boost
@@ -98,7 +98,8 @@ Releasing the hook returns the player to normal movement mode with a small upwar
 ### What's Happening
 When the hook doesn't connect with a platform, it simply disappears after traveling its maximum distance.
 
-![Failed Hook](gifs/failed-hook.gif)
+<!-- ![Failed Hook](gifs/failed-hook.gif) -->
+> **Note**: GIF for failed hook attempts to be recorded.
 
 ### Technical Details
 - **Max Distance**: Hook disappears if no collision detected
@@ -117,7 +118,7 @@ When the hook doesn't connect with a platform, it simply disappears after travel
 ### What's Happening
 The hook interacts with all platform surfaces, attaching to the first collision point.
 
-![Platform Interaction](gifs/platform-interaction.gif)
+![Platform Interaction](gifs/05_multi_platform.gif)
 
 ### Technical Details
 - **Collision Detection**: Sprite-based collision with platform group
@@ -137,7 +138,7 @@ Currently, all platforms are grappable. The hook attaches to:
 ### What's Happening
 While grappled, players can dynamically adjust the rope length to pull closer or lower away from the hook point.
 
-![Rope Adjustment](gifs/rope-adjustment.gif)
+![Rope Adjustment](gifs/03_climbing.gif)
 
 ### Technical Details
 - **Minimum Length**: 50 pixels
@@ -160,7 +161,7 @@ While grappled, players can dynamically adjust the rope length to pull closer or
 
 ### Normal Movement (Not Grappled)
 
-![Normal Movement](gifs/normal-movement.gif)
+![Normal Movement](gifs/00_controls.gif)
 
 **Controls:**
 - **A/D**: Walk left/right
@@ -175,7 +176,7 @@ While grappled, players can dynamically adjust the rope length to pull closer or
 
 ### Grappled Movement
 
-![Grappled Movement](gifs/grappled-movement.gif)
+![Grappled Movement](gifs/02_swinging.gif)
 
 **Controls:**
 - **A/D**: Apply swing force left/right
