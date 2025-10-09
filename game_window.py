@@ -70,22 +70,19 @@ while running:
 
   # Handle grappling hook throwing
   if grappling_hook.is_throwing:
-    if grappling_hook.update_hook_throwing(platforms):
-      # Hook attached, create rope
-      grappling_hook.create_rope(P1.pos)
+    if grappling_hook.update_hook_throwing(platforms, P1.pos):
+      # Hook attached
       P1.is_grappled = True
 
-  # Handle keyboard input for climbing when grappled
+  # Handle keyboard input for rope length adjustment when grappled
   pressed_keys = pygame.key.get_pressed()
-  if P1.is_grappled and grappling_hook.is_attached:
+  if P1.is_grappled and grappling_hook.is_active:
     if pressed_keys[pygame.K_w]:
-      # Climb up
-      climb_vel = grappling_hook.climb_rope(-1, climb_speed=2)
-      P1.vel += climb_vel
+      # Shorten rope
+      grappling_hook.adjust_rope_length(-1, adjust_speed=2)
     elif pressed_keys[pygame.K_s]:
-      # Climb down
-      climb_vel = grappling_hook.climb_rope(1, climb_speed=2)
-      P1.vel += climb_vel
+      # Lengthen rope
+      grappling_hook.adjust_rope_length(1, adjust_speed=2)
     
     # Release hook with space
     if pressed_keys[pygame.K_SPACE]:
@@ -95,20 +92,12 @@ while running:
 
   P1.move(ACC, FRIC, width, screen)
 
-  # Apply rope physics if grappled
-  if P1.is_grappled and grappling_hook.is_attached:
-    grappling_hook.update_rope_physics(GRAVITY, speed_factor, platforms, P1.pos)
-    
-    # Apply rope constraint to player
-    constraint = grappling_hook.get_rope_constraint_on_player(P1.pos)
-    P1.pos += constraint
-    
-    # Apply swinging force
-    swing_force = grappling_hook.get_swing_force(P1.pos, P1.vel)
-    P1.vel -= swing_force * 0.1
+  # Apply simple swinging physics if grappled
+  if P1.is_grappled and grappling_hook.is_active:
+    grappling_hook.update_player_swing(P1)
 
   # Draw grappling hook
-  grappling_hook.draw(screen)
+  grappling_hook.draw(screen, P1.pos)
 
   is_jumping = P1.handle_collision(platforms, deathboxSprite)
 
